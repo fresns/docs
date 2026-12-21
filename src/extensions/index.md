@@ -13,8 +13,8 @@ hero:
       text: Get Started
       link: /extensions/guide/
     - theme: alt
-      text: Extensions
-      link: /extensions/extensions/
+      text: Development
+      link: /extensions/development/
     - theme: alt
       text: Database
       link: /extensions/database/

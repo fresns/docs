@@ -4,7 +4,7 @@ Whether it is website or mobile application, the use of plug-ins is embedded in 
 
 ## Path Config
 
-- Path of plug-in is configured in `accessPath` parameter of [plugin.json](/extensions/extensions/index.md#plugin-json-config-file) file.
+- Path of plug-in is configured in `accessPath` parameter of [plugin.json](/extensions/development/index.md#plugin-json-config-file) file.
 - After the plug-in is installed, it will be read and stored in the [apps->access_path](/extensions/database/apps/apps.md) data table field.
 
 ## Variable List

@@ -8,7 +8,7 @@ export default defineAdditionalConfig({
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/extensions/guide/', activeMatch: '^/extensions/guide/' },
-      { text: 'Extensions', link: '/extensions/extensions/', activeMatch: '^/extensions/extensions/' },
+      { text: 'Development', link: '/extensions/development/', activeMatch: '^/extensions/development/' },
       { text: 'Database', link: '/extensions/database/', activeMatch: '^/extensions/database/' },
       { text: 'Configs', link: '/extensions/configs/', activeMatch: '^/extensions/configs/' },
       {
@@ -25,7 +25,7 @@ export default defineAdditionalConfig({
 
     sidebar: {
       '/extensions/guide/': sidebarGuide(),
-      '/extensions/extensions/': sidebarExtensions(),
+      '/extensions/development/': sidebarDevelopment(),
       '/extensions/database/': sidebarDatabase(),
       '/extensions/configs/': sidebarConfigs(),
       '/extensions/supports/': sidebarSupports(),
@@ -47,15 +47,15 @@ function sidebarGuide() {
   ]
 }
 
-// sidebarExtensions
-function sidebarExtensions() {
+// sidebarDevelopment
+function sidebarDevelopment() {
   return [
     {
-      text: 'Extensions',
+      text: 'Development',
       items: [
-        { text: 'Introduction', link: '/extensions/extensions/' },
-        { text: 'Error Code', link: '/extensions/extensions/error-code.md' },
-        { text: 'Multilingual', link: '/extensions/extensions/multilingual.md' },
+        { text: 'Introduction', link: '/extensions/development/' },
+        { text: 'Error Code', link: '/extensions/development/error-code.md' },
+        { text: 'Multilingual', link: '/extensions/development/multilingual.md' },
         {
           text: 'Document Reference',
           items: [
@@ -67,16 +67,16 @@ function sidebarExtensions() {
         {
           text: 'Function Reference',
           items: [
-            { text: 'Crontab and Subscribe', link: '/extensions/extensions/functions.md' },
-            { text: 'Verify Access Token', link: '/extensions/extensions/verify-access-token.md' },
+            { text: 'Crontab and Subscribe', link: '/extensions/development/functions.md' },
+            { text: 'Verify Access Token', link: '/extensions/development/verify-access-token.md' },
           ]
         },
         {
           text: 'Plugin Reference',
           items: [
-            { text: 'Storage', link: '/extensions/extensions/storage.md' },
-            { text: 'Editor', link: '/extensions/extensions/editor.md' },
-            { text: 'Content Handler', link: '/extensions/extensions/content-handler.md' },
+            { text: 'Storage', link: '/extensions/development/storage.md' },
+            { text: 'Editor', link: '/extensions/development/editor.md' },
+            { text: 'Content Handler', link: '/extensions/development/content-handler.md' },
           ]
         },
       ]

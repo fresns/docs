@@ -4,7 +4,7 @@
 
 ## 路径配置
 
-- 插件路径配置在 [plugin.json](/zh-hans/extensions/extensions/index.md#plugin-json-配置信息) 文件 `accessPath` 参数中。
+- 插件路径配置在 [plugin.json](/zh-hans/extensions/development/index.md#plugin-json-配置信息) 文件 `accessPath` 参数中。
 - 插件安装后，会读取并存入 [apps->access_path](/zh-hans/extensions/database/apps/apps.md) 数据表字段中。
 
 ## 变量列表

@@ -8,7 +8,7 @@ export default defineAdditionalConfig({
   themeConfig: {
     nav: [
       { text: '指南', link: '/zh-hans/extensions/guide/', activeMatch: '^/zh-hans/extensions/guide/' },
-      { text: '扩展', link: '/zh-hans/extensions/extensions/', activeMatch: '^/zh-hans/extensions/extensions/' },
+      { text: '开发', link: '/zh-hans/extensions/development/', activeMatch: '^/zh-hans/extensions/development/' },
       { text: '数据库', link: '/zh-hans/extensions/database/', activeMatch: '^/zh-hans/extensions/database/' },
       { text: '配置', link: '/zh-hans/extensions/configs/', activeMatch: '^/zh-hans/extensions/configs/' },
       {
@@ -25,7 +25,7 @@ export default defineAdditionalConfig({
 
     sidebar: {
       '/zh-hans/extensions/guide/': sidebarGuide(),
-      '/zh-hans/extensions/extensions/': sidebarExtensions(),
+      '/zh-hans/extensions/development/': sidebarDevelopment(),
       '/zh-hans/extensions/database/': sidebarDatabase(),
       '/zh-hans/extensions/configs/': sidebarConfigs(),
       '/zh-hans/extensions/supports/': sidebarSupports(),
@@ -47,15 +47,15 @@ function sidebarGuide() {
   ]
 }
 
-// sidebarExtensions
-function sidebarExtensions() {
+// sidebarDevelopment
+function sidebarDevelopment() {
   return [
     {
       text: '扩展开发',
       items: [
-        { text: '介绍', link: '/zh-hans/extensions/extensions/' },
-        { text: '状态码使用', link: '/zh-hans/extensions/extensions/error-code.md' },
-        { text: '多语言说明', link: '/zh-hans/extensions/extensions/multilingual.md' },
+        { text: '介绍', link: '/zh-hans/extensions/development/' },
+        { text: '状态码使用', link: '/zh-hans/extensions/development/error-code.md' },
+        { text: '多语言说明', link: '/zh-hans/extensions/development/multilingual.md' },
         {
           text: '文档参考',
           items: [
@@ -67,16 +67,16 @@ function sidebarExtensions() {
         {
           text: '功能参考',
           items: [
-            { text: '定时任务和订阅', link: '/zh-hans/extensions/extensions/functions.md' },
-            { text: '验证访问令牌', link: '/zh-hans/extensions/extensions/verify-access-token.md' },
+            { text: '定时任务和订阅', link: '/zh-hans/extensions/development/functions.md' },
+            { text: '验证访问令牌', link: '/zh-hans/extensions/development/verify-access-token.md' },
           ]
         },
         {
           text: '插件参考',
           items: [
-            { text: '存储服务开发', link: '/zh-hans/extensions/extensions/storage.md' },
-            { text: '编辑器开发', link: '/zh-hans/extensions/extensions/editor.md' },
-            { text: '内容处理开发', link: '/zh-hans/extensions/extensions/content-handler.md' },
+            { text: '存储服务开发', link: '/zh-hans/extensions/development/storage.md' },
+            { text: '编辑器开发', link: '/zh-hans/extensions/development/editor.md' },
+            { text: '内容处理开发', link: '/zh-hans/extensions/development/content-handler.md' },
           ]
         },
       ]

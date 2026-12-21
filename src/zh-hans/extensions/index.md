@@ -13,8 +13,8 @@ hero:
       text: 现在开始
       link: /zh-hans/extensions/guide/
     - theme: alt
-      text: 扩展
-      link: /zh-hans/extensions/extensions/
+      text: 开发
+      link: /zh-hans/extensions/development/
     - theme: alt
       text: 数据库
       link: /zh-hans/extensions/database/
