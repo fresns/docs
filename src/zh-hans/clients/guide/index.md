@@ -11,7 +11,7 @@ Fresns 遵循标准化的产品设计理念，采用统一的 API 功能结构�
 ## Web 客户端
 
 - **独立运行**: 你可以使用任何技术语言开发 Web 客户端，比如 Vue, React, Flutter 等技术方案，或者其他编程语言。
-- **集成运行（主题）**: 集成在 Fresns 中运行的 Web 客户端采用 [Laravel Blade](https://laravel.com/docs/11.x/blade) 模板引擎，遵循 Blade 功能和视图文件。
+- **集成运行（主题）**: 集成在 Fresns 中运行的 Web 客户端采用 [Laravel Blade](https://laravel.com/docs/13.x/blade) 模板引擎，遵循 Blade 功能和视图文件。
 
 ## App 客户端
 
