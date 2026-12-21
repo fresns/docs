@@ -8,7 +8,7 @@
 | 多语言配置列表 | language_menus |  | array | [语言列表 JSON 数据](#语言列表-json-数据) |
 | 默认语言 | default_language | zh-Hans | string | 语言标签 |
 
-[多语言唯一性逻辑](../../extensions/multilingual.md)
+[多语言唯一性逻辑](../../development/multilingual.md)
 
 ## 语言列表 JSON 数据
 

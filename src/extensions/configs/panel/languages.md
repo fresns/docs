@@ -8,7 +8,7 @@
 | Language configuration list | language_menus |  | array | [Language list JSON data](#language-list-json-data) |
 | Default language | default_language | zh-Hans | string | 	Language Tag |
 
-[Multilingual Introduction](../../extensions/multilingual.md)
+[Multilingual Introduction](../../development/multilingual.md)
 
 ## Language list JSON data
 
