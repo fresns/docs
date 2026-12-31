@@ -79,15 +79,31 @@ FresnsCallback.send(callbackAction, apiData, apiCode, apiMessage, timeout);
 ### Message Event
 
 - [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/portal/login.blade.php#L15-L20](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/portal/login.blade.php#L15-L20)
-- [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L90-L133](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L90-L133)
+- [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L104-L147](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L104-L147)
 - The `postMessageKey` is defined by the client developer, so the client knows the location and usage scenario of each `key`, and the client knows the subsequent processing logic.
+- The client must verify where a message comes from. Extensions can be deployed on other domains, so do not require the same origin, check that `event.source` is the window of the extension `iframe`.
 
 ```js
+// Whether a URL can be opened, a URL like "javascript:" would run code in this page
+function isWebUrl(url) {
+    try {
+        return ['http:', 'https:'].includes(new URL(url, window.location.href).protocol);
+    } catch (error) {
+        return false;
+    }
+}
+
 window.onmessage = function (event) {
+    // Any website can send messages to this page, only accept the extension iframe
+    if (event.source !== $('#fresnsModal iframe')[0]?.contentWindow) {
+        return;
+    }
+
     let callbackData = FresnsCallback.decode(event.data);
 
     if (callbackData.code != 0) {
-        tips(callbackData.message);
+        // The message comes from the extension, show it as plain text
+        tips($('<div>').text(callbackData.message).html());
         return;
     }
 
@@ -109,7 +125,7 @@ window.onmessage = function (event) {
         $('#fresnsModal').modal('hide');
     }
 
-    if (callbackData.action.redirectUrl) {
+    if (callbackData.action.redirectUrl && isWebUrl(callbackData.action.redirectUrl)) {
         window.location.href = callbackData.action.redirectUrl;
     }
 

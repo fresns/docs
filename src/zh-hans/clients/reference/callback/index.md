@@ -80,15 +80,31 @@ FresnsCallback.send(callbackAction, apiData, apiCode, apiMessage, timeout);
 ### 接收消息
 
 - [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/commons/header.blade.php#L222-L227](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/commons/header.blade.php#L222-L227)
-- [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L90-L133](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L90-L133)
+- [https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L104-L147](https://github.com/fresns/client-website-themes/blob/3.x/ThemeFrame/assets/js/fresns-extensions.js#L104-L147)
 - `postMessageKey` 由客户端开发者自己定义，所以客户端知道每一个 `key` 的位置和用途场景，客户端也就知道后续处理逻辑。
+- 客户端必须校验消息来源。扩展可以部署在其他域名，所以不能限制同源，应判断 `event.source` 是否为扩展 `iframe` 的窗口。
 
 ```js
+// 链接是否可以打开，javascript: 这类链接会在当前页面执行代码
+function isWebUrl(url) {
+    try {
+        return ['http:', 'https:'].includes(new URL(url, window.location.href).protocol);
+    } catch (error) {
+        return false;
+    }
+}
+
 window.onmessage = function (event) {
+    // 任何网站都能向当前页面发送消息，只接受扩展 iframe 发来的消息
+    if (event.source !== $('#fresnsModal iframe')[0]?.contentWindow) {
+        return;
+    }
+
     let callbackData = FresnsCallback.decode(event.data);
 
     if (callbackData.code != 0) {
-        tips(callbackData.message);
+        // 消息内容来自扩展，按纯文本显示
+        tips($('<div>').text(callbackData.message).html());
         return;
     }
 
@@ -106,7 +122,7 @@ window.onmessage = function (event) {
         $('#fresnsModal').modal('hide');
     }
 
-    if (callbackData.action.redirectUrl) {
+    if (callbackData.action.redirectUrl && isWebUrl(callbackData.action.redirectUrl)) {
         window.location.href = callbackData.action.redirectUrl;
     }
 
